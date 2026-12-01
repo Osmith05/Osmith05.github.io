@@ -1,0 +1,61 @@
+/* Owen Smith — portfolio. Plain, print-like, no frameworks. */
+:root{
+  --ink:#1b1b1a; --muted:#5f5d57; --rule:#d9d6cf; --paper:#fbfaf7;
+  --link:#1f3a93; --mark:#b3261e;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+*{box-sizing:border-box}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.55}
+main,header.site,footer.site{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+header.site{padding-top:2.2rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+header.site a.name{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+header.site nav a{margin-left:1.1rem;font-size:.92rem}
+footer.site{margin-top:4rem;padding-bottom:2.5rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.85rem;color:var(--muted)}
+a{color:var(--link);text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+h1{font-size:1.9rem;line-height:1.2;margin:2.4rem 0 .4rem;font-weight:700}
+h2{font-size:1.15rem;margin:2.4rem 0 .6rem;padding-top:.6rem;border-top:1px solid var(--rule)}
+h3{font-size:1rem;margin:1.6rem 0 .4rem}
+p{margin:.6rem 0 1rem}
+.lede{font-size:1.08rem;color:var(--ink)}
+.muted{color:var(--muted)}
+code,.num,td.num,th.num{font-family:var(--mono);font-size:.86em}
+span.num{white-space:nowrap}
+ul{padding-left:1.2rem} li{margin:.25rem 0}
+
+/* key/value spec block at top of each project */
+dl.meta{display:grid;grid-template-columns:7.5rem 1fr;gap:.25rem 1rem;margin:1.2rem 0 1.6rem;font-size:.93rem}
+dl.meta dt{color:var(--muted)} dl.meta dd{margin:0}
+
+/* tables */
+table{border-collapse:collapse;width:100%;margin:.8rem 0 1.4rem;font-size:.92rem}
+th,td{text-align:left;padding:.38rem .6rem .38rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+th{font-weight:600;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--ink)}
+td.num,th.num{text-align:right;padding-right:0;padding-left:.8rem;white-space:nowrap}
+
+/* project index on home page */
+table.index td:first-child{font-family:var(--mono);font-size:.82rem;color:var(--muted);white-space:nowrap;width:5.5rem}
+table.index td .what{display:block;color:var(--muted);font-size:.9rem}
+table.index a{font-weight:600}
+
+figure{margin:1.6rem 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+figure.wide{margin-left:-2rem;margin-right:-2rem}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:.45rem}
+figcaption b{color:var(--ink);font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.note{border-left:2px solid var(--mark);padding:.1rem 0 .1rem .9rem;margin:1.2rem 0;color:var(--ink)}
+.eq{font-family:var(--mono);font-size:.9rem;background:#f1efe9;padding:.5rem .7rem;overflow-x:auto;white-space:pre}
+
+@media (max-width:760px){
+  html{font-size:16px}
+  figure.wide{margin-left:0;margin-right:0}
+  .pair{grid-template-columns:1fr}
+  dl.meta{grid-template-columns:6rem 1fr}
+  table.index td:first-child{width:auto}
+  td.num,th.num{white-space:normal}
+  table{font-size:.86rem}
+}
+@media print{header.site nav,footer.site{display:none} body{background:#fff}}

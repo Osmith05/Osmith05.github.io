@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cessna 182T limited performance evaluation (test conductor) — Owen Smith</title>
+<meta name="description" content="Flew as test conductor on a 64-minute performance and flying-qualities test flight out of PDK; reduced the G1000 data and wrote the quick-look report.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="../index.html">Owen Smith</a>
+  <nav><a href="../index.html#projects">Projects</a><a href="https://github.com/Osmith05">GitHub</a></nav>
+</header>
+<main>
+
+<h1>Cessna 182T limited performance evaluation</h1>
+<p class="lede">Test conductor for a performance and flying-qualities flight in a Cessna 182T out of Peachtree-DeKalb
+(KPDK). I ran the test cards in the aircraft, then reduced the Garmin G1000 data log against the test plan's
+tolerance bands and wrote the quick-look report.</p>
+<dl class="meta">
+<dt>When</dt><dd>9 February 2026 · AE 4803 Intro to Flight Test Engineering, Georgia Tech</dd>
+<dt>Role</dt><dd>Test conductor (TC), with an instructor pilot flying</dd>
+<dt>Data</dt><dd>Garmin G1000 data log plus handheld test cards</dd>
+<dt>Tools</dt><dd>MATLAB (the same analysis code I later adapted for Design/Build/Fly telemetry)</dd>
+</dl>
+
+<h2>The flight</h2>
+<p>Day VMC, winds variable at 3 kt on the ground and about 13 kt aloft. 63.7 minutes block to block, peak altitude
+4,179 ft MSL. The cards were flown in this order: takeoff, max-rate climb, static source error correction (SSEC),
+cruise, level acceleration, turn performance, stalls, then flying-qualities observations.</p>
+<figure><img src="../assets/img/fte-timeline.png" alt="&lt;b&gt;Altitude timeline&lt;/b&gt; for the whole sortie, with test segments labelled" loading="lazy"><figcaption><b>Altitude timeline</b> for the whole sortie, with test segments labelled.</figcaption></figure>
+
+<h2>Results against the test plan</h2>
+<table>
+<tr><th>Test point</th><th>Test-day result</th><th>Plan criterion</th><th>Met</th></tr>
+<tr><td>Max-rate climb</td><td>996 to 3,947 ft, avg 1,005 fpm, ~2,405 rpm</td><td>2,000–4,000 ft band</td><td>Yes</td></tr>
+<tr><td>SSEC, airspeed</td><td>Mean ΔV = −1.60 kt (σ 1.82 kt), 2 orbits</td><td>±2 kt</td><td>Yes</td></tr>
+<tr><td>SSEC, altitude</td><td>Alt<sub>B</sub> − Alt<sub>MSL</sub> ≈ +60 ft</td><td>≤ 10 ft</td><td>No</td></tr>
+<tr><td>Cruise</td><td>125.3 KIAS, 16.7 gph mean (σ 0.4 kt / 0.2 gph), ~4,000 ft</td><td>±100 ft, ±10 kt</td><td>Yes</td></tr>
+<tr><td>Level accel</td><td>70 to 136 KIAS in 60 s, ±140 ft</td><td>±100 ft, ±2 KIAS</td><td>Yes*</td></tr>
+<tr><td>Turn, 45° bank</td><td>35 s / 34 s per 360° (10.3 / 10.6 °/s)</td><td>2,000 ft PA ±200 ft</td><td>Yes</td></tr>
+<tr><td>Stall, flaps 10°, idle</td><td>29 KIAS (DAS), g-break −0.49 g, right wing drop</td><td>H &gt; 1,000 ft</td><td>Yes</td></tr>
+<tr><td>Stall, flaps 40°, idle</td><td>35 KIAS (DAS), g-break −0.53 g, no wing drop</td><td>H &gt; 1,000 ft</td><td>Yes</td></tr>
+<tr><td>Flying qualities</td><td>Flown at 60–62 KIAS, ~3,500 ft</td><td>80 KIAS, &gt; 5,000 ft</td><td>Partial</td></tr>
+</table>
+<p class="muted">*Logged as a pass, but the ±140 ft altitude excursion during the acceleration was outside the ±100 ft band.</p>
+
+<h3>Static source error (Orbis method)</h3>
+<p>Two constant-airspeed orbits, one left and one right, at about 1,900 ft and 92 KIAS. Wind was solved from the GPS
+velocity circle, and pitot-static true airspeed was compared against wind-corrected GPS speed around the full ground
+track. The airspeed correction averaged within the ±2 kt criterion, but the barometric altitude sat about 60 ft above
+GPS altitude, well outside the 10 ft criterion. My recommendation was to investigate the baro/GPS offset before
+applying any altitude correction operationally.</p>
+<figure><img src="../assets/img/fte-ssec.png" alt="&lt;b&gt;SSEC" loading="lazy"><figcaption><b>SSEC.</b> Top: velocity circles for each orbit. Bottom: airspeed error around the ground track with the ±2 kt limits.</figcaption></figure>
+
+<div class="pair">
+<figure><img src="../assets/img/fte-ps.png" alt="&lt;b&gt;Level acceleration" loading="lazy"><figcaption><b>Level acceleration.</b> IAS and altitude, and specific excess power vs TAS. P<sub>s</sub> peaks at about 17 ft/s near 90 KTAS.</figcaption></figure>
+<figure><img src="../assets/img/fte-stall1.png" alt="&lt;b&gt;Stall 1 time history&lt;/b&gt; (flaps 10°, idle), aligned on stall entry" loading="lazy"><figcaption><b>Stall 1 time history</b> (flaps 10°, idle), aligned on stall entry.</figcaption></figure>
+</div>
+
+<h3>Flying qualities (qualitative)</h3>
+<p>Phugoid excited with a pitch-up input: about 8 overshoots, airspeed 60–92 KIAS, lightly damped. The short period
+(pitch doublet) showed no overshoot. Dutch roll (rudder doublet) showed about 2 overshoots over roughly 9 s, with some
+roll coupling. Spiral stability was not flown, at the instructor pilot's call. Without instrumented stick forces these
+are observations, not MIL-STD-1797 level ratings, and the report says so.</p>
+
+<h2>Lessons I wrote down</h2>
+<ul>
+<li>Ground roll distance was never recorded on the takeoff card.</li>
+<li>A third crew member was absent, which changed the test-day weight and CG from the plan.</li>
+<li>Stopwatch coordination needs to be briefed before the flight.</li>
+<li>The flying-qualities points were flown below the planned band; a second sortie would be needed to close out the turn and FQ objectives.</li>
+</ul>
+<figure><img src="../assets/img/fte-card.jpg" alt="&lt;b&gt;Handheld card&lt;/b&gt; for the 4,000 ft level acceleration, as filled in flight" loading="lazy"><figcaption><b>Handheld card</b> for the 4,000 ft level acceleration, as filled in flight.</figcaption></figure>
+
+</main>
+<footer class="site">Owen Smith &middot; Aerospace Engineering, Georgia Tech &middot; Plain HTML, hosted on GitHub Pages.</footer>
+</body>
+</html>

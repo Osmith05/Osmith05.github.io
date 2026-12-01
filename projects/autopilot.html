@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-wing waypoint autopilot and approach guidance in C++ — Owen Smith</title>
+<meta name="description" content="Decoupled linear aircraft model, successive-loop-closure autopilot, carrot-chasing guidance to a runway threshold; FlightGear playback.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="../index.html">Owen Smith</a>
+  <nav><a href="../index.html#projects">Projects</a><a href="https://github.com/Osmith05">GitHub</a></nav>
+</header>
+<main>
+
+<h1>Fixed-wing waypoint autopilot and approach guidance</h1>
+<p class="lede">A guidance, navigation and control loop for a fixed-wing aircraft, written in C++ from the
+state-space model up: it flies a list of latitude/longitude/altitude waypoints, builds its own final-approach
+fix behind a runway, and descends to the threshold. Output is logged to CSV and replayed in FlightGear.</p>
+<dl class="meta">
+<dt>When</dt><dd>Summer 2026, personal project</dd>
+<dt>Why</dt><dd>I was learning C++ for the first time while using it on the job at my internship; a project I cared about was the fastest way to get fluent.</dd>
+<dt>Stack</dt><dd>C++17, Eigen, CMake, plog; Python (NumPy, pandas, Matplotlib, flightgear-python)</dd>
+</dl>
+
+<h2>Architecture</h2>
+<p>Three classes, one loop. <code>Aircraft</code> owns the dynamics, <code>Controller</code> owns the inner loops,
+<code>NavGuidance</code> owns coordinate frames, waypoints and the outer loops. <code>Simulator</code> steps them at
+<span class="num">dt = 0.01 s</span> and logs every other step.</p>
+<div class="eq">guidance   φ_c = K_ψ (ψ_c − ψ)            θ_c = K_z (z − z_c)
+inner      δ_a = K_p p + K_φ (φ − φ_c)    δ_e = K_q q + K_θ (θ − θ_c)
+plant      ẋ_lat = A_lat x_lat + B_lat u  ẋ_lon = A_lon x_lon + B_lon δ_e</div>
+
+<h3>Dynamics</h3>
+<p>Longitudinal and lateral-directional motion are decoupled 4-state linear models (Eigen matrices) at a constant
+<span class="num">115 m/s</span>, integrated with forward Euler. Heading is propagated from the body rates,
+<span class="num">ψ̇ = (q sin φ + r cos φ) / cos θ</span>, and position from the velocity vector in the local NED frame.
+The rudder is driven through a first-order filter on yaw acceleration so turns stay coordinated without a separate
+rudder command from guidance.</p>
+
+<h3>Navigation</h3>
+<p>Waypoints come in as WGS-84 latitude/longitude/altitude and are converted to a local NED frame anchored at the
+start point. The reverse conversion (NED to ECEF to LLA, closed-form) turns the aircraft state back into lat/lon for
+logging and for FlightGear. To set up the approach, the code places a final-approach fix
+<span class="num">5 km</span> behind the threshold along the reciprocal runway heading (great-circle direct
+solution) and <span class="num">800 m</span> above it, so the last leg is always aligned with the runway.</p>
+
+<h3>Guidance</h3>
+<p>Instead of steering at the next waypoint directly, the aircraft chases a <em>synthetic waypoint</em> that slides
+along the current leg. Its speed is scaled by <span class="num">V·R*/R</span>, with
+<span class="num">R* = V·T<sub>H</sub></span> and a look-ahead horizon <span class="num">T<sub>H</sub> = 8 s</span>:
+if the aircraft falls behind, the carrot slows down; if it catches up, the carrot runs away. The carrot advances to
+the next leg when it is within <span class="num">10 m</span> of the leg's end point. Bank and pitch commands are
+saturated at <span class="num">±0.5 rad</span> and <span class="num">±0.45 rad</span>.</p>
+
+<table>
+<tr><th>Loop</th><th>Law</th><th class="num">Gains</th></tr>
+<tr><td>Heading to bank</td><td>φ<sub>c</sub> = K<sub>ψ</sub>(ψ<sub>c</sub> − ψ)</td><td class="num">K_ψ = 1.50</td></tr>
+<tr><td>Altitude to pitch</td><td>θ<sub>c</sub> = K<sub>z</sub>(z − z<sub>c</sub>)</td><td class="num">K_z = 0.25</td></tr>
+<tr><td>Roll attitude</td><td>δ<sub>a</sub> = K<sub>p</sub>p + K<sub>φ</sub>(φ − φ<sub>c</sub>)</td><td class="num">0.04, 0.35</td></tr>
+<tr><td>Pitch attitude</td><td>δ<sub>e</sub> = K<sub>q</sub>q + K<sub>θ</sub>(θ − θ<sub>c</sub>)</td><td class="num">0.40, 0.25</td></tr>
+</table>
+
+<h2>Result</h2>
+<p>The demo mission starts at 2,500 m, flies two waypoints, turns onto the generated approach leg and descends to the
+threshold. The run below was rebuilt from the repository source and reaches the threshold at
+<span class="num">t ≈ 180 s</span>, passing within about <span class="num">5 m</span> of it laterally.</p>
+<figure><img src="../assets/img/gnc-groundtrack.png" alt="&lt;b&gt;Ground track" loading="lazy"><figcaption><b>Ground track.</b> Solid: aircraft. Dashed: the synthetic waypoint it is chasing. The look-ahead cuts each corner smoothly instead of overshooting the waypoint.</figcaption></figure>
+<figure><img src="../assets/img/gnc-states.png" alt="&lt;b&gt;Time histories" loading="lazy"><figcaption><b>Time histories.</b> Altitude tracks the commanded profile closely. Bank saturates at the 28.6° limit through both turns. The pitch loop rings for roughly 10 s after each step, which shows up in the elevator trace.</figcaption></figure>
+<p class="note">Known limitations: the pitch inner loop is under-damped (the ringing in the elevator trace above).
+Speed is held constant, with no throttle loop. Gains are compiled in rather than read from a config file. And the run
+ends on a fixed clock instead of at touchdown.</p>
+
+<h2>Running it</h2>
+<p><code>cmake</code> builds a single executable that writes <code>trajectory.csv</code>. A Python script reads the CSV,
+draws 3D and 2D plots of the trajectory and control surfaces, and can stream the state to FlightGear over UDP
+(native-FDM protocol), so the flight plays back in the simulator's scenery.</p>
+
+</main>
+<footer class="site">Owen Smith &middot; Aerospace Engineering, Georgia Tech &middot; Plain HTML, hosted on GitHub Pages.</footer>
+</body>
+</html>
