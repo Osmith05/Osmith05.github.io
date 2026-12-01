@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autonomous fixed-wing GN&amp;C — Owen Smith</title>
-<meta name="description" content="Waypoint guidance to a runway threshold at 100 Hz: linear aircraft model, successive-loop-closure autopilot, WGS-84 navigation.">
+<meta name="description" content="A C++ autopilot that flies a fixed-wing aircraft through waypoints to a runway threshold.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<div class="spectrum"><i style="background:#79b4ee"></i><i style="background:#f0a640"></i><i style="background:#ee7b62"></i><i style="background:#4fc2ae"></i><i style="background:#c3d15a"></i><i style="background:#e690b0"></i><i style="background:#d8b88a"></i></div>
 <header class="bar">
   <a class="mark" href="../index.html">Owen Smith</a>
-  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
+  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a class="cv" href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
 </header>
-<main class="doc">
+<main class="doc" style="--acc:#79b4ee">
 <div class="doc-head">
-  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> 01 <span>/</span> Jul–Sep 2026</p>
+  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> <b>01</b> <span>/</span> Jul–Sep 2026</p>
   <h1>Fixed-wing waypoint autopilot and approach guidance</h1>
-  <p class="tags">C++ · Eigen · Python · FlightGear</p>
+  <p class="tags">C++ / Eigen / Python / FlightGear</p>
 </div>
 <p class="lede">A guidance, navigation and control loop for a fixed-wing aircraft, written in C++ from the
 state-space model up: it flies a list of latitude/longitude/altitude waypoints, builds its own final-approach
@@ -52,8 +53,8 @@ solution) and <span class="num">800 m</span> above it, so the last leg is always
 
 <h3>Guidance</h3>
 <p>Instead of steering at the next waypoint directly, the aircraft chases a <em>synthetic waypoint</em> that slides
-along the current leg. Its speed is scaled by <span class="num">V·R*/R</span>, with
-<span class="num">R* = V·T<sub>H</sub></span> and a look-ahead horizon <span class="num">T<sub>H</sub> = 8 s</span>:
+along the current leg. Its speed is scaled by <span class="num">V × R*/R</span>, with
+<span class="num">R* = V × T<sub>H</sub></span> and a look-ahead horizon <span class="num">T<sub>H</sub> = 8 s</span>:
 if the aircraft falls behind, the carrot slows down; if it catches up, the carrot runs away. The carrot advances to
 the next leg when it is within <span class="num">10 m</span> of the leg's end point. Bank and pitch commands are
 saturated at <span class="num">±0.5 rad</span> and <span class="num">±0.45 rad</span>.</p>
@@ -86,6 +87,6 @@ draws 3D and 2D plots of the trajectory and control surfaces, and can stream the
   <a href="flight-test.html"><span>Next</span>Cessna 182T flight test</a>
 </nav>
 </main>
-<footer class="site"><span>Owen Smith &middot; Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
+<footer class="site"><span>Owen Smith, Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
 </body>
 </html>

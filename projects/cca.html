@@ -4,30 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collaborative combat aircraft — Owen Smith</title>
-<meta name="description" content="Strike CCA carrying 2,100 lb internally over a 600 nmi radius; concept down-select and the team’s OpenVSP model.">
+<meta name="description" content="A low-cost strike drone designed to fly in swarms alongside crewed aircraft.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<div class="spectrum"><i style="background:#79b4ee"></i><i style="background:#f0a640"></i><i style="background:#ee7b62"></i><i style="background:#4fc2ae"></i><i style="background:#c3d15a"></i><i style="background:#e690b0"></i><i style="background:#d8b88a"></i></div>
 <header class="bar">
   <a class="mark" href="../index.html">Owen Smith</a>
-  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
+  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a class="cv" href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
 </header>
-<main class="doc">
+<main class="doc" style="--acc:#4fc2ae">
 <div class="doc-head">
-  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> 04 <span>/</span> Aug 2026–present</p>
+  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> <b>04</b> <span>/</span> Aug 2026–present</p>
   <h1>BQ-222 “Buzzsaw” collaborative combat aircraft</h1>
-  <p class="tags">Aircraft design · OpenVSP · Python</p>
+  <p class="tags">Aircraft design / OpenVSP / Python</p>
 </div>
 <p class="lede">A six-person capstone design of a low-cost, reusable strike CCA meant to fly in swarms alongside
 existing USAF aircraft. The design deliberately gives up some per-aircraft performance to keep the unit cost low
 enough to buy in numbers. I work on configuration selection and visualization.</p>
 <dl class="meta">
-<dt>When</dt><dd>Fall 2026, in progress · AE 4312 Aircraft Design II, Georgia Tech</dd>
+<dt>When</dt><dd>Fall 2026, in progress, AE 4312 Aircraft Design II, Georgia Tech</dd>
 <dt>My part</dt><dd>Configuration selection and visualization: the concept down-select, and the OpenVSP model of the selected configuration, which I built independently from a Python script and keep updated. The team uses it to check wetted area, fuel volume and CG location.</dd>
 <dt>Team</dt><dd>6 students; sizing, engine selection and cost were done by teammates</dd>
 </dl>
-<figure><a href="../assets/img/cca-config3.jpg"><img src="../assets/img/cca-config3.jpg" alt="Configuration 3 (selected), OpenVSP" loading="lazy"></a><figcaption><span class="fno">Fig. 1</span> <b>Configuration 3 (selected)</b>, OpenVSP. Low, higher-aspect-ratio trapezoidal wing, V-tail, single buried engine with a dorsal inlet, all payload internal.</figcaption></figure>
+<figure><a href="../assets/img/cca-components.jpg"><img src="../assets/img/cca-components.jpg" alt="Configuration 3 (selected), OpenVSP component view" loading="lazy"></a><figcaption><span class="fno">Fig. 1</span> <b>Configuration 3 (selected)</b>, OpenVSP component view. The skin is transparent to show how the internal components and the buried engine are packaged.</figcaption></figure>
 
 <h2>Requirements (abridged)</h2>
 <table>
@@ -49,12 +50,12 @@ efficiency and stealth (0.10 each), and marketability (0.05).</p>
 <figure class="wide"><a href="../assets/img/cca-configs.jpg"><img src="../assets/img/cca-configs.jpg" alt="The six concepts as modelled in OpenVSP" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>The six concepts</b> as modelled in OpenVSP.</figcaption></figure>
 <table>
 <tr><th>Concept</th><th>Idea</th><th class="num">Weighted score</th></tr>
-<tr><td>3 · V-tail, buried engine, internal bay</td><td>Swarm / attritable</td><td class="num"><b>4.20</b></td></tr>
-<tr><td>1 · swept wing, conventional tail, chin inlet</td><td>Maneuverability</td><td class="num">4.00</td></tr>
-<tr><td>6 · highly swept delta, canard</td><td>Maneuverability</td><td class="num">3.45</td></tr>
-<tr><td>5 · straight wing, twin boom</td><td>Stand-off / modular</td><td class="num">3.40</td></tr>
-<tr><td>2 · delta, twin engine</td><td>Penetrating</td><td class="num">3.30</td></tr>
-<tr><td>4 · flying wing</td><td>Low observability</td><td class="num">3.15</td></tr>
+<tr><td>3. V-tail, buried engine, internal bay</td><td>Swarm / attritable</td><td class="num"><b>4.20</b></td></tr>
+<tr><td>1. swept wing, conventional tail, chin inlet</td><td>Maneuverability</td><td class="num">4.00</td></tr>
+<tr><td>6. highly swept delta, canard</td><td>Maneuverability</td><td class="num">3.45</td></tr>
+<tr><td>5. straight wing, twin boom</td><td>Stand-off / modular</td><td class="num">3.40</td></tr>
+<tr><td>2. delta, twin engine</td><td>Penetrating</td><td class="num">3.30</td></tr>
+<tr><td>4. flying wing</td><td>Low observability</td><td class="num">3.15</td></tr>
 </table>
 <p>Configuration 3 won mainly on manufacturability and mission fit, while scoring lowest on stealth. We accepted that
 trade for an attritable swarm aircraft. Since the midterm, the baseline has moved from mixed internal/external
@@ -64,7 +65,7 @@ carriage to all-internal payload, and I've updated the OpenVSP model to match.</
 <table>
 <tr><th>Parameter</th><th class="num">Value</th></tr>
 <tr><td>TOGW / empty / fuel</td><td class="num">10,917 / 5,711 / 3,106 lb</td></tr>
-<tr><td>AR · W/S · T/W</td><td class="num">4.5 · 70 lb/ft² · 0.715</td></tr>
+<tr><td>AR / W/S / T/W</td><td class="num">4.5 / 70 lb/ft² / 0.715</td></tr>
 <tr><td>Engine</td><td class="num">Rolls-Royce AE3007-A1</td></tr>
 <tr><td>Cost estimate (Nicolai)</td><td class="num">~$14 M / unit</td></tr>
 </table>
@@ -76,6 +77,6 @@ carriage to all-internal payload, and I've updated the OpenVSP model to match.</
   <a href="dbf.html"><span>Next</span>DBF 2026 passenger bay</a>
 </nav>
 </main>
-<footer class="site"><span>Owen Smith &middot; Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
+<footer class="site"><span>Owen Smith, Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
 </body>
 </html>

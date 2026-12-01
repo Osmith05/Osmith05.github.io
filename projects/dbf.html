@@ -4,26 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DBF 2026 passenger bay — Owen Smith</title>
-<meta name="description" content="Led the rubber-duck passenger bay for a banner-towing bush plane that placed 7th of 175; built the team’s telemetry analysis tool.">
+<meta name="description" content="I led the rubber-duck passenger bay for a team that placed 7th of 175.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<div class="spectrum"><i style="background:#79b4ee"></i><i style="background:#f0a640"></i><i style="background:#ee7b62"></i><i style="background:#4fc2ae"></i><i style="background:#c3d15a"></i><i style="background:#e690b0"></i><i style="background:#d8b88a"></i></div>
 <header class="bar">
   <a class="mark" href="../index.html">Owen Smith</a>
-  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
+  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a class="cv" href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
 </header>
-<main class="doc">
+<main class="doc" style="--acc:#c3d15a">
 <div class="doc-head">
-  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> 05 <span>/</span> 2025–26</p>
+  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> <b>05</b> <span>/</span> 2025–26</p>
   <h1>Design/Build/Fly 2026: passenger bay and flight-test data</h1>
-  <p class="tags">SolidWorks · laser cutting · MATLAB</p>
+  <p class="tags">SolidWorks / laser cutting / MATLAB</p>
 </div>
 <p class="lede">The 2026 AIAA Design/Build/Fly mission is a banner-towing bush plane that also flies charter flights
 with rubber-duck passengers and hockey-puck cargo. I led the design and fabrication of the passenger bay. The team
 placed <b>7th of 175</b>. Separately, I built the tool the team uses to reduce its flight-test telemetry.</p>
 <dl class="meta">
-<dt>When</dt><dd>2025–26 season · GT AIAA DBF (team member Aug 2023 – May 2026)</dd>
+<dt>When</dt><dd>2025–26 season, GT AIAA DBF (team member Aug 2023 – May 2026)</dd>
 <dt>My part</dt><dd>Passenger bay: requirements, CAD, laser-cut parts, build. Telemetry analysis tool.</dd>
 <dt>Tools</dt><dd>SolidWorks, laser cutter, foam; MATLAB; Python for the plots on this page</dd>
 </dl>
@@ -69,11 +70,11 @@ parabolic drag polar, drag, and electrical power required through an assumed pro
 against the measured pack power.</li>
 <li><b>Per-flight configuration.</b> At run time it asks for an extra CD<sub>0</sub> for each flight, so a
 banner-deployed flight can be compared against a clean one on the same axes.</li>
-<li><b>Compare flights.</b> Overlaid drag polars and power, cumulative energy from integrating V·I, and a summary
+<li><b>Compare flights.</b> Overlaid drag polars and power, cumulative energy from integrating V × I, and a summary
 table (max altitude, max speed, peak and mean power, duration).</li>
 </ol>
 <div class="eq">C_L = 2W / (ρ V² S)        C_D = C_D0 + C_L² / (π AR e)
-D = ½ ρ V² S C_D            P_req = D·V / η_p          E = ∫ V_pack · I_pack dt</div>
+D = ½ ρ V² S C_D            P_req = D × V / η_p          E = ∫ V_pack × I_pack dt</div>
 <table>
 <tr><th>Design constant</th><th class="num">Value</th></tr>
 <tr><td>Weight</td><td class="num">4.8 lb</td></tr>
@@ -86,10 +87,10 @@ D = ½ ρ V² S C_D            P_req = D·V / η_p          E = ∫ V_pack · I_
 <figure class="wide"><a href="../assets/img/dbf-clean-flight.png"><img src="../assets/img/dbf-clean-flight.png" alt="Flight 4, clean performance" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>Flight 4, clean performance.</b> Ground track, GPS height above the field, GPS groundspeed and electrical power at the pack. Re-plotted from the raw log for this page.</figcaption></figure>
 <table>
 <tr><th>Flight</th><th class="num">Airborne (s)</th><th class="num">Mean P airborne (W)</th><th class="num">Peak P (W)</th><th class="num">Energy (Wh)</th></tr>
-<tr><td>1 · banner, failed deploy</td><td class="num">118</td><td class="num">272</td><td class="num">594</td><td class="num">9.7</td></tr>
-<tr><td>2 · banner, successful deploy</td><td class="num">269</td><td class="num">285</td><td class="num">594</td><td class="num">22.7</td></tr>
-<tr><td>3 · retract test (printed part broke)</td><td class="num">88</td><td class="num">273</td><td class="num">617</td><td class="num">7.4</td></tr>
-<tr><td>4 · clean performance</td><td class="num">193</td><td class="num">348</td><td class="num">638</td><td class="num">19.3</td></tr>
+<tr><td>#1 banner, failed deploy</td><td class="num">118</td><td class="num">272</td><td class="num">594</td><td class="num">9.7</td></tr>
+<tr><td>#2 banner, successful deploy</td><td class="num">269</td><td class="num">285</td><td class="num">594</td><td class="num">22.7</td></tr>
+<tr><td>#3 retract test (printed part broke)</td><td class="num">88</td><td class="num">273</td><td class="num">617</td><td class="num">7.4</td></tr>
+<tr><td>#4 clean performance</td><td class="num">193</td><td class="num">348</td><td class="num">638</td><td class="num">19.3</td></tr>
 </table>
 <p class="note">This recorder setup logged no pitot airspeed, so "speed" here is GPS groundspeed.
 Any wind shows up directly as speed error on a 50–80 ft/s aircraft, so the predicted-vs-measured power comparison is
@@ -100,6 +101,6 @@ qualitative until a pitot probe is added to the recorder.</p>
   <a href="airlifter.html"><span>Next</span>Strategic airlifter design</a>
 </nav>
 </main>
-<footer class="site"><span>Owen Smith &middot; Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
+<footer class="site"><span>Owen Smith, Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
 </body>
 </html>
