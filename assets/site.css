@@ -1,61 +1,114 @@
-/* Owen Smith — portfolio. Plain, print-like, no frameworks. */
+/* Owen Smith — portfolio. Plain HTML + this file. System fonts only. */
 :root{
-  --ink:#1b1b1a; --muted:#5f5d57; --rule:#d9d6cf; --paper:#fbfaf7;
+  --ink:#191918; --muted:#62605a; --faint:#8d8a82; --rule:#dedbd3; --paper:#faf9f6; --plate:#ffffff;
   --link:#1f3a93; --mark:#b3261e;
   --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --wide: 74rem; --text: 44rem;
 }
 *{box-sizing:border-box}
 html{font-size:17px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.55}
-main,header.site,footer.site{max-width:46rem;margin:0 auto;padding:0 1.25rem}
-header.site{padding-top:2.2rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
-header.site a.name{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.01em}
-header.site nav a{margin-left:1.1rem;font-size:.92rem}
-footer.site{margin-top:4rem;padding-bottom:2.5rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.85rem;color:var(--muted)}
 a{color:var(--link);text-underline-offset:2px;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-h1{font-size:1.9rem;line-height:1.2;margin:2.4rem 0 .4rem;font-weight:700}
-h2{font-size:1.15rem;margin:2.4rem 0 .6rem;padding-top:.6rem;border-top:1px solid var(--rule)}
-h3{font-size:1rem;margin:1.6rem 0 .4rem}
+a:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+img{max-width:100%}
+
+/* ---------- top bar */
+header.bar{max-width:var(--wide);margin:0 auto;padding:1.1rem 1.5rem .9rem;display:flex;justify-content:space-between;
+  align-items:baseline;gap:1rem 2rem;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+header.bar .mark{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;font-weight:600}
+header.bar nav{display:flex;gap:.3rem 1.3rem;flex-wrap:wrap;font-family:var(--mono);font-size:.78rem}
+header.bar nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+header.bar nav a:hover{border-bottom-color:var(--ink)}
+
+footer.site{max-width:var(--wide);margin:5rem auto 0;padding:1rem 1.5rem 2.5rem;border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--faint)}
+
+/* ---------- home */
+main.home{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
+.intro{padding:3.6rem 0 2.6rem;max-width:48rem}
+.intro h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;margin:0 0 .9rem;letter-spacing:-.015em;font-weight:700}
+.intro .role{font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;color:var(--muted);margin:0 0 1.2rem}
+.intro .lede{font-size:1.12rem;margin:0;max-width:40rem}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6rem 1.8rem;padding-top:2rem;border-top:1px solid var(--rule)}
+.tile{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.tile .plate{position:relative;display:block;aspect-ratio:4/3;background:var(--plate);border:1px solid var(--rule);overflow:hidden;transition:border-color .15s}
+.tile .plate img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .no{position:absolute;left:0;top:0;background:var(--paper);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:.7rem;padding:.2rem .45rem;color:var(--muted);transition:color .15s,border-color .15s}
+.tile .t{font-weight:700;font-size:1.05rem;margin:.8rem 0 .2rem;line-height:1.3}
+.tile .o{font-size:.9rem;color:var(--muted);line-height:1.45}
+.tile .g{font-family:var(--mono);font-size:.7rem;color:var(--faint);margin-top:.5rem;letter-spacing:.02em}
+.tile:hover .plate{border-color:var(--ink)}
+.tile:hover .no{color:var(--mark);border-color:var(--ink)}
+.tile:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tile:focus-visible{outline:2px solid var(--mark);outline-offset:4px}
+
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;margin-top:4.5rem;padding-top:.4rem;border-top:1px solid var(--rule)}
+.cols h2{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:1.6rem 0 .9rem}
+.entry{margin:.9rem 0 .25rem}
+.entry .when{font-family:var(--mono);font-size:.74rem;color:var(--faint);margin-left:.4rem;white-space:nowrap}
+.cols ul{margin:.2rem 0 1rem;padding-left:1.1rem;font-size:.93rem} .cols li{margin:.2rem 0}
+.small{font-size:.9rem;color:var(--muted);margin:.1rem 0 .8rem}
+.mono{font-family:var(--mono);font-size:.78rem!important;line-height:1.8}
+
+/* ---------- project pages */
+main.doc{max-width:var(--text);margin:0 auto;padding:0 1.5rem;counter-reset:sec}
+.doc-head{padding:3rem 0 .6rem}
+.kicker{font-family:var(--mono);font-size:.74rem;color:var(--faint);margin:0 0 1rem;letter-spacing:.03em}
+.kicker a{color:var(--muted)} .kicker span{margin:0 .35rem;color:var(--rule)}
+main.doc h1{font-size:clamp(1.9rem,4.2vw,2.6rem);line-height:1.12;margin:0 0 .7rem;letter-spacing:-.01em}
+.tags{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin:0 0 1.6rem}
+main.doc h2{counter-increment:sec;font-size:1.2rem;margin:2.8rem 0 .7rem;padding-top:.7rem;border-top:1px solid var(--ink);display:flex;gap:.7rem;align-items:baseline}
+main.doc h2::before{content:counter(sec, decimal-leading-zero);font-family:var(--mono);font-size:.74rem;color:var(--mark);font-weight:400}
+h3{font-size:1rem;margin:1.8rem 0 .4rem}
 p{margin:.6rem 0 1rem}
-.lede{font-size:1.08rem;color:var(--ink)}
-.muted{color:var(--muted)}
-code,.num,td.num,th.num{font-family:var(--mono);font-size:.86em}
+.lede{font-size:1.1rem}
+code,.num,td.num,th.num{font-family:var(--mono);font-size:.84em}
 span.num{white-space:nowrap}
-ul{padding-left:1.2rem} li{margin:.25rem 0}
+ul,ol{padding-left:1.25rem} li{margin:.3rem 0}
 
-/* key/value spec block at top of each project */
-dl.meta{display:grid;grid-template-columns:7.5rem 1fr;gap:.25rem 1rem;margin:1.2rem 0 1.6rem;font-size:.93rem}
-dl.meta dt{color:var(--muted)} dl.meta dd{margin:0}
+dl.meta{display:grid;grid-template-columns:6.5rem 1fr;gap:.35rem 1rem;margin:1.4rem 0 1.8rem;padding:.9rem 0;font-size:.9rem;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+dl.meta dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-top:.2rem}
+dl.meta dd{margin:0}
 
-/* tables */
-table{border-collapse:collapse;width:100%;margin:.8rem 0 1.4rem;font-size:.92rem}
-th,td{text-align:left;padding:.38rem .6rem .38rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
-th{font-weight:600;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;margin:.9rem 0 1.5rem;font-size:.9rem}
+th,td{text-align:left;padding:.4rem .7rem .4rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+th{font-family:var(--mono);font-weight:500;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink)}
 td.num,th.num{text-align:right;padding-right:0;padding-left:.8rem;white-space:nowrap}
 
-/* project index on home page */
-table.index td:first-child{font-family:var(--mono);font-size:.82rem;color:var(--muted);white-space:nowrap;width:5.5rem}
-table.index td .what{display:block;color:var(--muted);font-size:.9rem}
-table.index a{font-weight:600}
-
-figure{margin:1.6rem 0}
+figure{margin:2rem 0}
+figure a{display:block}
 figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
-figure.wide{margin-left:-2rem;margin-right:-2rem}
-figcaption{font-size:.86rem;color:var(--muted);margin-top:.45rem}
+figure a:hover img{border-color:var(--ink)}
+figure.wide{margin-left:-6rem;margin-right:-6rem}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:.55rem;line-height:1.45}
 figcaption b{color:var(--ink);font-weight:600}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.note{border-left:2px solid var(--mark);padding:.1rem 0 .1rem .9rem;margin:1.2rem 0;color:var(--ink)}
-.eq{font-family:var(--mono);font-size:.9rem;background:#f1efe9;padding:.5rem .7rem;overflow-x:auto;white-space:pre}
+.fno{font-family:var(--mono);font-size:.72rem;color:var(--mark);margin-right:.35rem;letter-spacing:.03em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:0 -3rem}
+.pair figure{margin:1.2rem 0}
+.note{border-left:2px solid var(--mark);padding:.15rem 0 .15rem 1rem;margin:1.4rem 0;font-size:.95rem}
+.eq{font-family:var(--mono);font-size:.82rem;line-height:1.7;background:#f0eee8;border-left:2px solid var(--ink);padding:.7rem .9rem;overflow-x:auto;white-space:pre;margin:1rem 0 1.2rem}
+li .eq{margin:.6rem 0}
 
-@media (max-width:760px){
+nav.pn{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:4rem;padding-top:1rem;border-top:1px solid var(--ink)}
+nav.pn a{display:block;padding:.7rem 0;text-decoration:none;color:var(--ink);font-weight:600}
+nav.pn a:last-child{text-align:right}
+nav.pn a span{display:block;font-family:var(--mono);font-weight:400;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:.2rem}
+nav.pn a:hover{color:var(--link)}
+
+@media (max-width:1100px){ figure.wide{margin-left:-2rem;margin-right:-2rem} .pair{margin:0} }
+@media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} .cols{grid-template-columns:1fr;gap:0} }
+@media (max-width:620px){
   html{font-size:16px}
+  .grid{grid-template-columns:1fr;gap:2.2rem}
   figure.wide{margin-left:0;margin-right:0}
   .pair{grid-template-columns:1fr}
-  dl.meta{grid-template-columns:6rem 1fr}
-  table.index td:first-child{width:auto}
-  td.num,th.num{white-space:normal}
-  table{font-size:.86rem}
+  dl.meta{grid-template-columns:1fr;gap:.1rem} dl.meta dd{margin-bottom:.5rem}
+  td.num,th.num{white-space:normal} table{font-size:.84rem}
+  .intro{padding-top:2.4rem}
 }
-@media print{header.site nav,footer.site{display:none} body{background:#fff}}
+@media print{ header.bar nav, nav.pn, footer.site{display:none} body{background:#fff} }

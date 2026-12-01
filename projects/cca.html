@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BQ-222 “Buzzsaw” collaborative combat aircraft (in progress) — Owen Smith</title>
-<meta name="description" content="Team capstone: unmanned swarm-strike CCA. My part: configuration selection and the OpenVSP model.">
+<title>Collaborative combat aircraft — Owen Smith</title>
+<meta name="description" content="Strike CCA carrying 2,100 lb internally over a 600 nmi radius; concept down-select and the team’s OpenVSP model.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<header class="site">
-  <a class="name" href="../index.html">Owen Smith</a>
-  <nav><a href="../index.html#projects">Projects</a><a href="https://github.com/Osmith05">GitHub</a></nav>
+<header class="bar">
+  <a class="mark" href="../index.html">Owen Smith</a>
+  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
 </header>
-<main>
-
-<h1>BQ-222 “Buzzsaw” collaborative combat aircraft</h1>
+<main class="doc">
+<div class="doc-head">
+  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> 04 <span>/</span> Aug 2026–present</p>
+  <h1>BQ-222 “Buzzsaw” collaborative combat aircraft</h1>
+  <p class="tags">Aircraft design · OpenVSP · Python</p>
+</div>
 <p class="lede">A six-person capstone design of a low-cost, reusable strike CCA meant to fly in swarms alongside
 existing USAF aircraft. The design deliberately gives up some per-aircraft performance to keep the unit cost low
 enough to buy in numbers. I work on configuration selection and visualization.</p>
 <dl class="meta">
 <dt>When</dt><dd>Fall 2026, in progress · AE 4312 Aircraft Design II, Georgia Tech</dd>
-<dt>My part</dt><dd>Configuration selection and visualization (with one teammate): the concepts, the weighted Pugh down-select, and the OpenVSP model of the selected configuration, which I build from a Python script</dd>
+<dt>My part</dt><dd>Configuration selection and visualization: the concept down-select, and the OpenVSP model of the selected configuration, which I built independently from a Python script and keep updated. The team uses it to check wetted area, fuel volume and CG location.</dd>
 <dt>Team</dt><dd>6 students; sizing, engine selection and cost were done by teammates</dd>
 </dl>
-<figure><img src="../assets/img/cca-config3.jpg" alt="&lt;b&gt;Configuration 3 (selected)&lt;/b&gt;, OpenVSP" loading="lazy"><figcaption><b>Configuration 3 (selected)</b>, OpenVSP. Low, higher-aspect-ratio trapezoidal wing, V-tail, single buried engine with a dorsal inlet, all payload internal.</figcaption></figure>
+<figure><a href="../assets/img/cca-config3.jpg"><img src="../assets/img/cca-config3.jpg" alt="Configuration 3 (selected), OpenVSP" loading="lazy"></a><figcaption><span class="fno">Fig. 1</span> <b>Configuration 3 (selected)</b>, OpenVSP. Low, higher-aspect-ratio trapezoidal wing, V-tail, single buried engine with a dorsal inlet, all payload internal.</figcaption></figure>
 
 <h2>Requirements (abridged)</h2>
 <table>
@@ -37,12 +41,12 @@ enough to buy in numbers. I work on configuration selection and visualization.</
 </table>
 
 <h2>Configuration down-select</h2>
-<p>Six concepts covered the design space: wing planform, tail type, engine count and placement, inlet, and internal
+<p>At the midterm, six concepts covered the design space: wing planform, tail type, engine count and placement, inlet, and internal
 vs external carriage. Each concept was tied to a different survivability idea (maneuverability, low observability,
 attritability, stand-off). We weighted manufacturability highest (0.25) because the program only makes sense at high
 production rates. Next came maneuverability (0.20), mission effectiveness and maintainability (0.15 each), cruise
 efficiency and stealth (0.10 each), and marketability (0.05).</p>
-<figure class="wide"><img src="../assets/img/cca-configs.jpg" alt="&lt;b&gt;The six concepts&lt;/b&gt; as modelled in OpenVSP" loading="lazy"><figcaption><b>The six concepts</b> as modelled in OpenVSP.</figcaption></figure>
+<figure class="wide"><a href="../assets/img/cca-configs.jpg"><img src="../assets/img/cca-configs.jpg" alt="The six concepts as modelled in OpenVSP" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>The six concepts</b> as modelled in OpenVSP.</figcaption></figure>
 <table>
 <tr><th>Concept</th><th>Idea</th><th class="num">Weighted score</th></tr>
 <tr><td>3 · V-tail, buried engine, internal bay</td><td>Swarm / attritable</td><td class="num"><b>4.20</b></td></tr>
@@ -64,10 +68,14 @@ carriage to all-internal payload, and I've updated the OpenVSP model to match.</
 <tr><td>Engine</td><td class="num">Rolls-Royce AE3007-A1</td></tr>
 <tr><td>Cost estimate (Nicolai)</td><td class="num">~$14 M / unit</td></tr>
 </table>
-<figure><img src="../assets/img/cca-alt-mach.png" alt="&lt;b&gt;Cruise altitude vs Mach trade&lt;/b&gt; (team sizing model): MTOW across cruise Mach for six altitudes" loading="lazy"><figcaption><b>Cruise altitude vs Mach trade</b> (team sizing model): MTOW across cruise Mach for six altitudes.</figcaption></figure>
+<figure><a href="../assets/img/cca-alt-mach.png"><img src="../assets/img/cca-alt-mach.png" alt="Cruise altitude vs Mach trade (team sizing model): MTOW across cruise Mach for six altitudes" loading="lazy"></a><figcaption><span class="fno">Fig. 3</span> <b>Cruise altitude vs Mach trade</b> (team sizing model): MTOW across cruise Mach for six altitudes.</figcaption></figure>
 <p class="muted">Still to come this semester: V-n diagram, CG envelope, stability analysis, materials, and a dimensioned three-view. This page will be updated.</p>
 
+<nav class="pn">
+  <a href="cube.html"><span>Previous</span>Edge-balancing cube</a>
+  <a href="dbf.html"><span>Next</span>DBF 2026 passenger bay</a>
+</nav>
 </main>
-<footer class="site">Owen Smith &middot; Aerospace Engineering, Georgia Tech &middot; Plain HTML, hosted on GitHub Pages.</footer>
+<footer class="site"><span>Owen Smith &middot; Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
 </body>
 </html>

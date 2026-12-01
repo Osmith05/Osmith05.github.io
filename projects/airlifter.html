@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conceptual design of a 310,000 lb-payload strategic airlifter — Owen Smith</title>
-<meta name="description" content="Individual Roskam-method design: requirements, configuration down-select, weight and constraint sizing, trades, cost, wing, tail and CG.">
+<title>Strategic airlifter design — Owen Smith</title>
+<meta name="description" content="Individual Roskam-method design: down-select, weight and constraint sizing, trades, cost, wing, tail and CG.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<header class="site">
-  <a class="name" href="../index.html">Owen Smith</a>
-  <nav><a href="../index.html#projects">Projects</a><a href="https://github.com/Osmith05">GitHub</a></nav>
+<header class="bar">
+  <a class="mark" href="../index.html">Owen Smith</a>
+  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
 </header>
-<main>
-
-<h1>Strategic airlifter conceptual design</h1>
+<main class="doc">
+<div class="doc-head">
+  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> 06 <span>/</span> Jan–Apr 2026</p>
+  <h1>Strategic airlifter conceptual design</h1>
+  <p class="tags">Aircraft design · OpenVSP · MATLAB</p>
+</div>
 <p class="lede">A complete individual conceptual design of a four-turbofan military transport that carries two M1A2
 Abrams tanks (310,000 lb) 3,200 nm at Mach 0.80. Nothing in service does both: the An-225 and An-124 carry more but
 cruise slower, and the C-5M and C-17 cruise near M 0.77 with less payload.</p>
@@ -23,7 +27,7 @@ cruise slower, and the C-5M and C-17 cruise near M 0.77 with less payload.</p>
 <dt>Method</dt><dd>Roskam Parts I–II; Nicolai and Carichner cost model</dd>
 <dt>Tools</dt><dd>MATLAB, Excel, OpenVSP</dd>
 </dl>
-<figure><img src="../assets/img/airlifter-render.jpg" alt="&lt;b&gt;Final configuration&lt;/b&gt;, OpenVSP" loading="lazy"><figcaption><b>Final configuration</b>, OpenVSP. High swept wing with anhedral, T-tail, four podded turbofans, nose and rear ramp loading.</figcaption></figure>
+<figure><a href="../assets/img/airlifter-render.jpg"><img src="../assets/img/airlifter-render.jpg" alt="Final configuration, OpenVSP" loading="lazy"></a><figcaption><span class="fno">Fig. 1</span> <b>Final configuration</b>, OpenVSP. High swept wing with anhedral, T-tail, four podded turbofans, nose and rear ramp loading.</figcaption></figure>
 
 <h2>Converged design</h2>
 <table>
@@ -45,7 +49,7 @@ layout. Aerodynamic efficiency was weighted highest (5), because at M 0.80 over 
 therefore everything downstream. Cost was next (4), then payload effectiveness and operational flexibility (3 each),
 then maintenance (2). The conventional high-wing T-tail scored 34. The V-tail and the blended wing body tied at 29:
 the BWB won on drag but lost on its non-cylindrical pressure vessel and on needing active yaw stability.</p>
-<figure><img src="../assets/img/airlifter-configs.jpg" alt="&lt;b&gt;Concepts A–D:&lt;/b&gt; conventional T-tail, H-tail with mixed engine placement, V-tail, blended wing body" loading="lazy"><figcaption><b>Concepts A–D:</b> conventional T-tail, H-tail with mixed engine placement, V-tail, blended wing body.</figcaption></figure>
+<figure><a href="../assets/img/airlifter-configs.jpg"><img src="../assets/img/airlifter-configs.jpg" alt="Concepts A–D: conventional T-tail, H-tail with mixed engine placement, V-tail, blended wing body" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>Concepts A–D:</b> conventional T-tail, H-tail with mixed engine placement, V-tail, blended wing body.</figcaption></figure>
 
 <h2>Weight sizing</h2>
 <p>A log-linear empty-weight regression from 26 military and heavy-lift aircraft
@@ -53,8 +57,8 @@ the BWB won on drag but lost on its non-cylindrical pressure vessel and on needi
 with Breguet climb and cruise segments, and a Class I drag polar (C<sub>D0</sub> = 0.01865 from equivalent skin
 friction). Takeoff weight was iterated until allowable and calculated empty weight agreed.</p>
 <div class="pair">
-<figure><img src="../assets/img/airlifter-regression.png" alt="&lt;b&gt;Empty-weight regression&lt;/b&gt;, 26 aircraft, design point marked" loading="lazy"><figcaption><b>Empty-weight regression</b>, 26 aircraft, design point marked.</figcaption></figure>
-<figure><img src="../assets/img/airlifter-ar-trade.png" alt="&lt;b&gt;Aspect-ratio trade" loading="lazy"><figcaption><b>Aspect-ratio trade.</b> AR 6 to 8 raises L/D from 14.6 to 16.9 and saves ~129,000 lb of TOGW. The 262 ft span limit caps AR near 8.</figcaption></figure>
+<figure><a href="../assets/img/airlifter-regression.png"><img src="../assets/img/airlifter-regression.png" alt="Empty-weight regression, 26 aircraft, design point marked" loading="lazy"></a><figcaption><span class="fno">Fig. 3</span> <b>Empty-weight regression</b>, 26 aircraft, design point marked.</figcaption></figure>
+<figure><a href="../assets/img/airlifter-ar-trade.png"><img src="../assets/img/airlifter-ar-trade.png" alt="Aspect-ratio trade" loading="lazy"></a><figcaption><span class="fno">Fig. 4</span> <b>Aspect-ratio trade.</b> AR 6 to 8 raises L/D from 14.6 to 16.9 and saves ~129,000 lb of TOGW. The 262 ft span limit caps AR near 8.</figcaption></figure>
 </div>
 <p>Other trades: going from C<sub>Lmax,TO</sub> 2.0 to 2.6 (more complex flaps) drops required T/W from 0.316 to 0.222
 and saves ~26,000 lb. Improving cruise TSFC from 0.60 to 0.48 saves ~80,000 lb, the strongest lever for a mission
@@ -66,16 +70,20 @@ sustained turn adds n² to the induced term. Takeoff uses the TOP25 field-length
 bounds wing loading directly. The 8,000 ft takeoff field length is the active constraint. The design point sits at
 135 lb/ft², 8% below the 146 lb/ft² approach limit. Sensitivity runs showed this margin is thin: cutting approach
 speed from 145 to 135 kt would move the limit to 127 lb/ft² and force a resize.</p>
-<figure><img src="../assets/img/airlifter-constraint.png" alt="&lt;b&gt;Constraint diagram" loading="lazy"><figcaption><b>Constraint diagram.</b> The feasible region is above every thrust curve and left of the approach limit. Star marks the design point.</figcaption></figure>
+<figure><a href="../assets/img/airlifter-constraint.png"><img src="../assets/img/airlifter-constraint.png" alt="Constraint diagram" loading="lazy"></a><figcaption><span class="fno">Fig. 5</span> <b>Constraint diagram.</b> The feasible region is above every thrust curve and left of the approach limit. Star marks the design point.</figcaption></figure>
 
 <h2>Wing, tail and balance</h2>
 <p>Four airfoils were scored on ten criteria at the M 0.80 cruise condition. The SC(2)-0714 won (6.36 vs 5.62 for
 the SC(2)-0518): its c<sub>ℓ</sub> at minimum drag sits closest to the 0.585 cruise C<sub>L</sub>, and it stalls
 gently. Tails were sized with volume coefficients from first-order CG and moment arms. A component weight build-up
 then gave the CG excursion over the standard loading sequence, from OEW to TOGW.</p>
-<figure><img src="../assets/img/airlifter-cg.png" alt="&lt;b&gt;CG excursion&lt;/b&gt; in % MAC over the loading sequence, against Roskam&#x27;s typical 15–35% envelope and the main gear location" loading="lazy"><figcaption><b>CG excursion</b> in % MAC over the loading sequence, against Roskam's typical 15–35% envelope and the main gear location.</figcaption></figure>
+<figure><a href="../assets/img/airlifter-cg.png"><img src="../assets/img/airlifter-cg.png" alt="CG excursion in % MAC over the loading sequence, against Roskam&#x27;s typical 15–35% envelope and the main gear location" loading="lazy"></a><figcaption><span class="fno">Fig. 6</span> <b>CG excursion</b> in % MAC over the loading sequence, against Roskam's typical 15–35% envelope and the main gear location.</figcaption></figure>
 
+<nav class="pn">
+  <a href="dbf.html"><span>Previous</span>DBF 2026 passenger bay</a>
+  <a href="naca0012-cfd.html"><span>Next</span>Airfoil CFD, M 0.3 to 2.0</a>
+</nav>
 </main>
-<footer class="site">Owen Smith &middot; Aerospace Engineering, Georgia Tech &middot; Plain HTML, hosted on GitHub Pages.</footer>
+<footer class="site"><span>Owen Smith &middot; Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
 </body>
 </html>

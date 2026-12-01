@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBF 2026 passenger bay — Owen Smith</title>
+<meta name="description" content="Led the rubber-duck passenger bay for a banner-towing bush plane that placed 7th of 175; built the team’s telemetry analysis tool.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="../index.html">Owen Smith</a>
+  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
+</header>
+<main class="doc">
+<div class="doc-head">
+  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> 05 <span>/</span> 2025–26</p>
+  <h1>Design/Build/Fly 2026: passenger bay and flight-test data</h1>
+  <p class="tags">SolidWorks · laser cutting · MATLAB</p>
+</div>
+<p class="lede">The 2026 AIAA Design/Build/Fly mission is a banner-towing bush plane that also flies charter flights
+with rubber-duck passengers and hockey-puck cargo. I led the design and fabrication of the passenger bay. The team
+placed <b>7th of 175</b>. Separately, I built the tool the team uses to reduce its flight-test telemetry.</p>
+<dl class="meta">
+<dt>When</dt><dd>2025–26 season · GT AIAA DBF (team member Aug 2023 – May 2026)</dd>
+<dt>My part</dt><dd>Passenger bay: requirements, CAD, laser-cut parts, build. Telemetry analysis tool.</dd>
+<dt>Tools</dt><dd>SolidWorks, laser cutter, foam; MATLAB; Python for the plots on this page</dd>
+</dl>
+
+<h2>Passenger bay</h2>
+<p>The rules set the problem. Passengers are standard 2.3 in rubber ducks (2.0–2.3 in wide, up to 2.5 in tall,
+0.6–0.7 oz), with sizes expected to vary from duck to duck. The aircraft must carry at least three in a single
+compartment, on one plane parallel to the horizontal, upright and fully restrained through landing. Each duck boards
+individually (no speed loaders), and the door must stay rigidly attached to the airplane when open. If the
+contest's ducks don't fit at tech inspection, the team has to leave the queue and modify the bay.</p>
+<table>
+<tr><th>Rule</th><th>How the bay answers it</th></tr>
+<tr><td>≥ 3 passengers, single plane</td><td>Six positions in a 2 × 3 grid on one flat foam baseplate</td></tr>
+<tr><td>Upright, fully restrained</td><td>Each duck sits in its own cutout in the foam baseplate. A roof plate on two side supports closes the compartment.</td></tr>
+<tr><td>Individual boarding</td><td>Ducks are placed one at a time into fixed pockets. There's no loading tray.</td></tr>
+<tr><td>Light, fast to build</td><td>Flat-pack laser-cut plates with finger joints, nested on one 24 × 12 in sheet</td></tr>
+</table>
+<figure><a href="../assets/img/dbf-bay-nest.png"><img src="../assets/img/dbf-bay-nest.png" alt="Laser-cut nest for the passenger compartment, rendered from my DXF: roof, foam baseplate with the six duck cutouts, and two tapered side supports" loading="lazy"></a><figcaption><span class="fno">Fig. 1</span> <b>Laser-cut nest</b> for the passenger compartment, rendered from my DXF: roof, foam baseplate with the six duck cutouts, and two tapered side supports. All parts join with finger joints and fit on one 24 × 12 in sheet.</figcaption></figure>
+<p>I modelled the bay in SolidWorks around a scaled duck model, including duck-holder parts and a full
+"egg carton" assembly. I explored top-loading and side-loading layouts in CAD before the final
+arrangement.</p>
+<table>
+<tr><th>Part</th><th class="num">Size (in)</th></tr>
+<tr><td>Foam baseplate (6 cutouts, 1.25 × 1.6 each)</td><td class="num">10.2 × 7.5</td></tr>
+<tr><td>Roof with connectors</td><td class="num">10.2 × 9.5</td></tr>
+<tr><td>Side support (×2)</td><td class="num">7.95 × 2.65</td></tr>
+</table>
+
+<h2>Flight-test data tool</h2>
+<p>Test flights are logged with an Eagle Tree data recorder, and the team's analysis lived in an Excel model. I
+wasn't at those flights, but I saw a chance to improve how the data was reduced, so I converted the model to MATLAB.
+I built on the quick-look pipeline I had written for the <a href="flight-test.html">Cessna flight test</a>, which made
+it easier to follow and to scale to more flights.</p>
+<h3>What it does</h3>
+<ol>
+<li><b>Load anything the team has.</b> Parses raw <code>.FDR</code> files (finds the header row, handles the ASCII
+timestamp column) or every valid sheet of an Excel export, then maps the recorder's column names
+(<code>PackVolt*100</code>, <code>GPSSpeed</code>, …) onto one standard struct so the rest of the code doesn't care
+where the data came from.</li>
+<li><b>Convert units.</b> Scaled integers to volts, amps and watts; mph to ft/s; recorder course units to degrees; ms to s.</li>
+<li><b>Predict, then compare.</b> At every logged speed it computes the lift coefficient needed for level flight, a
+parabolic drag polar, drag, and electrical power required through an assumed propulsive efficiency. That gets plotted
+against the measured pack power.</li>
+<li><b>Per-flight configuration.</b> At run time it asks for an extra CD<sub>0</sub> for each flight, so a
+banner-deployed flight can be compared against a clean one on the same axes.</li>
+<li><b>Compare flights.</b> Overlaid drag polars and power, cumulative energy from integrating V·I, and a summary
+table (max altitude, max speed, peak and mean power, duration).</li>
+</ol>
+<div class="eq">C_L = 2W / (ρ V² S)        C_D = C_D0 + C_L² / (π AR e)
+D = ½ ρ V² S C_D            P_req = D·V / η_p          E = ∫ V_pack · I_pack dt</div>
+<table>
+<tr><th>Design constant</th><th class="num">Value</th></tr>
+<tr><td>Weight</td><td class="num">4.8 lb</td></tr>
+<tr><td>Span / wing area / AR</td><td class="num">5.0 ft / 4.44 ft² / 5.63</td></tr>
+<tr><td>Oswald e / propulsive η<sub>p</sub></td><td class="num">0.70 / 0.50</td></tr>
+<tr><td>Baseline C<sub>D0</sub></td><td class="num">0.06</td></tr>
+</table>
+
+<h3>The four test flights</h3>
+<figure class="wide"><a href="../assets/img/dbf-clean-flight.png"><img src="../assets/img/dbf-clean-flight.png" alt="Flight 4, clean performance" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>Flight 4, clean performance.</b> Ground track, GPS height above the field, GPS groundspeed and electrical power at the pack. Re-plotted from the raw log for this page.</figcaption></figure>
+<table>
+<tr><th>Flight</th><th class="num">Airborne (s)</th><th class="num">Mean P airborne (W)</th><th class="num">Peak P (W)</th><th class="num">Energy (Wh)</th></tr>
+<tr><td>1 · banner, failed deploy</td><td class="num">118</td><td class="num">272</td><td class="num">594</td><td class="num">9.7</td></tr>
+<tr><td>2 · banner, successful deploy</td><td class="num">269</td><td class="num">285</td><td class="num">594</td><td class="num">22.7</td></tr>
+<tr><td>3 · retract test (printed part broke)</td><td class="num">88</td><td class="num">273</td><td class="num">617</td><td class="num">7.4</td></tr>
+<tr><td>4 · clean performance</td><td class="num">193</td><td class="num">348</td><td class="num">638</td><td class="num">19.3</td></tr>
+</table>
+<p class="note">This recorder setup logged no pitot airspeed, so "speed" here is GPS groundspeed.
+Any wind shows up directly as speed error on a 50–80 ft/s aircraft, so the predicted-vs-measured power comparison is
+qualitative until a pitot probe is added to the recorder.</p>
+
+<nav class="pn">
+  <a href="cca.html"><span>Previous</span>Collaborative combat aircraft</a>
+  <a href="airlifter.html"><span>Next</span>Strategic airlifter design</a>
+</nav>
+</main>
+<footer class="site"><span>Owen Smith &middot; Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
+</body>
+</html>

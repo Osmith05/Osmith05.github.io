@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compressible RANS of a NACA 0012 from M 0.3 to M 2.0 — Owen Smith</title>
-<meta name="description" content="Pointwise structured O-grid, Fluent SST k-ω, five Mach numbers at 5° AoA; drag divergence, shock structure and numerical schlieren.">
+<title>Airfoil CFD, M 0.3 to 2.0 — Owen Smith</title>
+<meta name="description" content="Pointwise O-grid and Fluent SST k-ω at five Mach numbers: drag divergence, shock structure, numerical schlieren.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<header class="site">
-  <a class="name" href="../index.html">Owen Smith</a>
-  <nav><a href="../index.html#projects">Projects</a><a href="https://github.com/Osmith05">GitHub</a></nav>
+<header class="bar">
+  <a class="mark" href="../index.html">Owen Smith</a>
+  <nav><a href="mailto:owen8smith@gmail.com">owen8smith@gmail.com</a><a href="https://www.linkedin.com/in/owendsmith">LinkedIn</a><a href="https://github.com/Osmith05">GitHub</a><a href="../Owen_Smith_Resume.pdf">Resume (PDF)</a></nav>
 </header>
-<main>
-
-<h1>NACA 0012 from subsonic to supersonic</h1>
+<main class="doc">
+<div class="doc-head">
+  <p class="kicker"><a href="../index.html">Projects</a> <span>/</span> 07 <span>/</span> Nov 2025</p>
+  <h1>NACA 0012 from subsonic to supersonic</h1>
+  <p class="tags">Pointwise · Fluent · ParaView</p>
+</div>
 <p class="lede">Two-dimensional RANS simulations of a NACA 0012 at 5° angle of attack across five Mach numbers, run to
 see how compressibility changes lift, drag and the flow structure, from incompressible flow through drag divergence
 and into detached-shock supersonic flow.</p>
@@ -28,7 +32,7 @@ and into detached-shock supersonic flow.</p>
 <p>A structured O-grid extending 50 chords from the airfoil, clustered at the leading and trailing edges. The
 first-cell height was set separately for each Mach number to target y<sup>+</sup> ≈ 1, since the Reynolds number
 grows from 2.3 to 15.6 million across the sweep. Freestream conditions are standard atmosphere at 35,000 ft.</p>
-<figure><img src="../assets/img/cfd-mesh.jpg" alt="&lt;b&gt;Near-wall mesh&lt;/b&gt; around the airfoil" loading="lazy"><figcaption><b>Near-wall mesh</b> around the airfoil.</figcaption></figure>
+<figure><a href="../assets/img/cfd-mesh.jpg"><img src="../assets/img/cfd-mesh.jpg" alt="Near-wall mesh around the airfoil" loading="lazy"></a><figcaption><span class="fno">Fig. 1</span> <b>Near-wall mesh</b> around the airfoil.</figcaption></figure>
 <table>
 <tr><th class="num">Mach</th><th class="num">Δs for y⁺=1 (m)</th><th class="num">Re (×10⁶)</th></tr>
 <tr><td class="num">0.3</td><td class="num">1.07e-5</td><td class="num">2.3</td></tr>
@@ -50,8 +54,8 @@ a good initial guess can leave little room for them to fall.</li>
 
 <h2>Results</h2>
 <div class="pair">
-<figure><img src="../assets/img/cfd-clcd.png" alt="&lt;b&gt;C&lt;sub&gt;L&lt;/sub&gt; and C&lt;sub&gt;D&lt;/sub&gt; vs Mach&lt;/b&gt; at α = 5°" loading="lazy"><figcaption><b>C<sub>L</sub> and C<sub>D</sub> vs Mach</b> at α = 5°.</figcaption></figure>
-<figure><img src="../assets/img/cfd-m20-schlieren.jpg" alt="&lt;b&gt;Numerical schlieren, M 2" loading="lazy"><figcaption><b>Numerical schlieren, M 2.0:</b> a density-gradient filter in ParaView shows the detached bow shock and the trailing-edge fishtail shocks.</figcaption></figure>
+<figure><a href="../assets/img/cfd-clcd.png"><img src="../assets/img/cfd-clcd.png" alt="CL and CD vs Mach at α = 5°" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>C<sub>L</sub> and C<sub>D</sub> vs Mach</b> at α = 5°.</figcaption></figure>
+<figure><a href="../assets/img/cfd-m20-schlieren.jpg"><img src="../assets/img/cfd-m20-schlieren.jpg" alt="Numerical schlieren, M 2" loading="lazy"></a><figcaption><span class="fno">Fig. 3</span> <b>Numerical schlieren, M 2.0:</b> a density-gradient filter in ParaView shows the detached bow shock and the trailing-edge fishtail shocks.</figcaption></figure>
 </div>
 <table>
 <tr><th class="num">Mach</th><th class="num">Iterations</th><th class="num">C<sub>L</sub></th><th class="num">C<sub>D</sub></th></tr>
@@ -65,11 +69,14 @@ a good initial guess can leave little room for them to fall.</li>
 M 0.8 the suction peak reaches C<sub>p</sub> = −2.13 at 25% chord, compared with −1.21 at 23.8% chord at M 0.3. In the supersonic
 cases the leading-edge shock raises surface pressure everywhere, and the airfoil's finite trailing-edge wedge angle
 produces a pair of oblique "fishtail" shocks.</p>
-<figure><img src="../assets/img/cfd-cp.png" alt="&lt;b&gt;Surface C&lt;sub&gt;p&lt;/sub&gt;&lt;/b&gt; over the chord for all five cases" loading="lazy"><figcaption><b>Surface C<sub>p</sub></b> over the chord for all five cases.</figcaption></figure>
-<p class="note">The transonic and supersonic drag coefficients came out higher than expected. The report traces this
-to flow separation at the low density and pressure of the 35,000 ft freestream.</p>
+<figure><a href="../assets/img/cfd-cp.png"><img src="../assets/img/cfd-cp.png" alt="Surface Cp over the chord for all five cases" loading="lazy"></a><figcaption><span class="fno">Fig. 4</span> <b>Surface C<sub>p</sub></b> over the chord for all five cases.</figcaption></figure>
 
+
+<nav class="pn">
+  <a href="airlifter.html"><span>Previous</span>Strategic airlifter design</a>
+  <a href="autopilot.html"><span>Next</span>Autonomous fixed-wing GN&C</a>
+</nav>
 </main>
-<footer class="site">Owen Smith &middot; Aerospace Engineering, Georgia Tech &middot; Plain HTML, hosted on GitHub Pages.</footer>
+<footer class="site"><span>Owen Smith &middot; Aerospace Engineering, Georgia Tech</span><span>Last updated Dec 2026</span></footer>
 </body>
 </html>
