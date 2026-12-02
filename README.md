@@ -1,4 +1,4 @@
-# ssmith05.github.io
+# osmith05.github.io
 
 Personal project portfolio.
 
