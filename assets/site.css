@@ -109,6 +109,8 @@ figure.wide{margin-left:-6rem;margin-right:-6rem}
 figcaption{font-size:.87rem;color:var(--muted);margin-top:.6rem;line-height:1.45}
 figcaption b{color:var(--ink);font-weight:600}
 .fno{font-family:var(--mono);font-size:.72rem;color:var(--acc);margin-right:.4rem;letter-spacing:.03em}
+figure.video{max-width:27rem;margin-left:auto;margin-right:auto}
+figure.video video{display:block;width:100%;height:auto;aspect-ratio:3/4;background:#000}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:0 -3rem}
 .pair figure{margin:1.2rem 0}
 .note{border-left:3px solid var(--acc);background:var(--panel);padding:.7rem 1rem;margin:1.5rem 0;font-size:.95rem}

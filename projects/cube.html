@@ -28,6 +28,7 @@ tuned in simulation can be sent straight to the cube over serial.</p>
 <dt>Hardware</dt><dd>ESP32 (Arduino), 6-axis IMU at 416 Hz, DFRobot 2804 gimbal BLDC motor, AS5600 12-bit encoder, SimpleFOC</dd>
 <dt>Tools</dt><dd>MATLAB, Simulink, Arduino</dd>
 </dl>
+<figure class="video"><video src="../assets/img/cube-hardware.mp4" poster="../assets/img/cube-hardware-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="On hardware"></video><figcaption><span class="fno">Fig. 1</span> <b>On hardware.</b> The cube balancing on one edge and recovering after being poked.</figcaption></figure>
 
 <h2>Dynamics</h2>
 <p>About the balance edge the cube is an inverted pendulum, and the wheel's reaction torque is the only actuator.
@@ -71,8 +72,8 @@ keeps the wheel away from its limit.</p>
 from the datasheet densities, gyro LSB and 12-bit encoder quantization, and the three sample rates. It also stops the
 run if tilt passes 8°, as the firmware does. A disturbance tap and miscalibrated bias or zero can be switched on to
 test the controller. The plots below come from a Python re-run of the same block structure and gains.</p>
-<figure><a href="../assets/img/cube-tap.png"><img src="../assets/img/cube-tap.png" alt="Disturbance tap" loading="lazy"></a><figcaption><span class="fno">Fig. 1</span> <b>Disturbance tap.</b> 0.04 N-m for 30 ms at t = 2 s. Tilt peaks at about 2°, with the motor well inside its 3 V limit. The tilt then settles in a slow, lightly damped swing while the centering loop pulls the wheel speed back toward zero.</figcaption></figure>
-<figure><a href="../assets/img/cube-offset.png"><img src="../assets/img/cube-offset.png" alt="Why the moving set point matters" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>Why the moving set point matters.</b> With the IMU zero 1° away from the true balance point, the balance loop alone runs the wheel into its 45 rad/s limit, and the cube falls after 1.0 s. With the centering loop, the requested lean walks toward the 1° offset and the wheel speed decays instead of growing.</figcaption></figure>
+<figure><a href="../assets/img/cube-tap.png"><img src="../assets/img/cube-tap.png" alt="Disturbance tap" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>Disturbance tap.</b> 0.04 N-m for 30 ms at t = 2 s. Tilt peaks at about 2°, with the motor well inside its 3 V limit. The tilt then settles in a slow, lightly damped swing while the centering loop pulls the wheel speed back toward zero.</figcaption></figure>
+<figure><a href="../assets/img/cube-offset.png"><img src="../assets/img/cube-offset.png" alt="Why the moving set point matters" loading="lazy"></a><figcaption><span class="fno">Fig. 3</span> <b>Why the moving set point matters.</b> With the IMU zero 1° away from the true balance point, the balance loop alone runs the wheel into its 45 rad/s limit, and the cube falls after 1.0 s. With the centering loop, the requested lean walks toward the 1° offset and the wheel speed decays instead of growing.</figcaption></figure>
 
 <h2>Tuning workflow</h2>
 <p>One MATLAB script holds every parameter. It computes K<sub>θ</sub>, K<sub>rate</sub>, the designed poles and the
