@@ -20,66 +20,54 @@
   <h1>Edge-balancing reaction-wheel cube</h1>
   <p class="tags">Controls / Simulink / Arduino</p>
 </div>
-<p class="lede">A small cube that stands on one edge and stays there, balanced by spinning a reaction wheel. I derived
-the dynamics, designed the controller, and built a Simulink model that mirrors the firmware line for line, so gains
-tuned in simulation can be sent straight to the cube over serial.</p>
+<p class="lede">A small cube that stands on one edge, balanced by spinning a reaction wheel. I worked on a team of five, where I was responsible for designing the controller. I also independently built a digital twin using Simulink, so gains could be tuned in simulation rather than tediously adjusting the cube live.</p>
 <dl class="meta">
-<dt>When</dt><dd>Oct 2026 – present, started as the AE 4610 final project</dd>
-<dt>Hardware</dt><dd>ESP32 (Arduino), 6-axis IMU at 416 Hz, DFRobot 2804 gimbal BLDC motor, AS5600 12-bit encoder, SimpleFOC</dd>
-<dt>Tools</dt><dd>MATLAB, Simulink, Arduino</dd>
+<dt>When</dt><dd>Oct 2026 – present</dd>
+<dt>Hardware</dt><dd>ESP32 (Arduino), 6-axis IMU, BLDC motor, 12-bit encoder, SimpleFOC</dd>
+<dt>Tools</dt><dd>MATLAB, Simulink, C++ for Arduino</dd>
 </dl>
-<figure class="video"><video src="../assets/img/cube-hardware.mp4" poster="../assets/img/cube-hardware-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="On hardware"></video><figcaption><span class="fno">Fig. 1</span> <b>On hardware.</b> The cube balancing on one edge and recovering after being poked.</figcaption></figure>
+<figure class="video"><video src="../assets/img/cube-hardware.mp4" poster="../assets/img/cube-hardware-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="On hardware"></video><figcaption><span class="fno">Fig. 1</span> <b>Live demo of the cube.</b> balancing on one edge and recovering after being poked.</figcaption></figure>
 
 <h2>Dynamics</h2>
-<p>About the balance edge the cube is an inverted pendulum, and the wheel's reaction torque is the only actuator.
-With θ the tilt from upright, φ the wheel angle relative to the body, J the inertia about the edge, I<sub>w</sub> the
+<p>When balancing on its edge, the cube can be treated like an inverted pendulum, and the wheel's reaction torque is the only actuator. With θ the tilt from upright, φ the wheel angle relative to the body, J the inertia about the edge, I<sub>w</sub> the
 wheel inertia, and J<sub>p</sub> = J − I<sub>w</sub>:</p>
-<div class="eq">J_p θ'' = M sin θ − τ_m + τ_d          M = m g l = 0.229 N-m
-I_w φ'' = τ_m − I_w θ''
-τ_m = (K_t / R) V − (K_t K_e / R) φ'       (motor with back-EMF)</div>
+<div class="eq">J_p*θ'' = M*sinθ − τ_m + τ_d
+  M = m*g*l = 0.229 N-m
+  I_w*φ'' = τ_m − I_w*θ''
+  τ_m = (K_t / R) V − (K_t*K_e / R)*φ'   (motor with back-EMF)</div>
 <table>
 <tr><th>Parameter</th><th class="num">Value</th></tr>
-<tr><td>Mass, edge-to-CG distance</td><td class="num">0.344 kg, 68.0 mm</td></tr>
+<tr><td>Mass</td><td class="num">0.344 kg</td></tr>
+<tr><td>Edge-to-CG distance</td><td class="num">68.0 mm</td></tr>
 <tr><td>J about edge / I<sub>w</sub></td><td class="num">2.14e-3 / 1.62e-4 kg-m²</td></tr>
-<tr><td>K<sub>t</sub>, K<sub>e</sub>, R</td><td class="num">0.0368 N-m/A, 0.0245 V-s, 2.3 Ω</td></tr>
+<tr><td>K<sub>t</sub></td><td class="num">0.0368 N-m/A</td></tr>
+<tr><td>K<sub>e</sub></td><td class="num">0.0245 V-s</td></tr>
+<tr><td>R</td><td class="num">2.3 Ω</td></tr>
 <tr><td>Stall torque at 3 V limit</td><td class="num">0.048 N-m (holds ≈ 12° of tilt)</td></tr>
 </table>
 
 <h2>Controller</h2>
-<p>Three nested loops run at three rates, matching the firmware.</p>
+<p>Three nested loops run at three rates.</p>
 <ol>
-<li><b>Attitude estimate (416 Hz).</b> A complementary filter integrates the gyro and corrects it toward the
-accelerometer angle with a 0.5 s time constant. The rate used for damping is the gyro passed through a 10 ms
-low-pass.</li>
-<li><b>Balance law (416 Hz).</b> The controller commands wheel <em>acceleration</em> from the tilt error and rate, then
-integrates it into a wheel-speed target, limited to ±45 rad/s. The gains come straight from pole placement: they put
-the closed-loop tilt poles at ω<sub>n</sub> = 4.5 rad/s, ζ = 2, which gives real poles at −16.8 and −1.2 rad/s.
-<div class="eq">α_cmd = K_rate × θ' − K_θ (θ_req − θ)
+<li><b>Attitude estimate (416 Hz).</b> A complementary filter integrates the gyro and corrects it toward the accelerometer angle with a 0.5 s time constant. The rate used for damping is the gyro passed through a 10 ms low-pass.</li>
+<li><b>Balance law (416 Hz).</b> The controller commands wheel acceleration from the tilt error and rate, then integrates it into a wheel-speed target, limited to ±45 rad/s. The gains come straight from pole placement: they put the closed-loop tilt poles at ω<sub>n</sub> = 4.5 rad/s, ζ = 2, which gives real poles at −16.8 and −1.2 rad/s.
+<div class="eq">α_cmd = K_rate*θ' − K_θ*(θ_req − θ)
 K_θ = (M + J ω_n²) / I_w = 1685     K_rate = 2 J ζ ω_n / I_w = 238</div></li>
-<li><b>Motor velocity loop (2 kHz).</b> SimpleFOC's PI on wheel speed (trapezoidal integral, anti-windup at the
-voltage limit), with speed from a 5 ms encoder window and a 10 ms low-pass.</li>
+<li><b>Motor velocity loop (2 kHz).</b> SimpleFOC's PI on wheel speed (trapezoidal integral, anti-windup at the voltage limit), with speed from a 5 ms encoder window and a 10 ms low-pass.</li>
 </ol>
 <h3>Moving set point</h3>
-<p>A balance loop alone holds the cube up but winds the wheel up: any offset between the true balance point
-and the IMU's zero has to be held by wheel torque, and the wheel keeps accelerating until it saturates. The fix is an
-outer PI on wheel speed that shifts the requested lean angle:</p>
+<p>A balance loop alone works but winds the wheel up. Since any offset between the true balance point and the IMU's zero has to be held by wheel torque, the wheel keeps accelerating until it saturates. The fix is an outer PI on wheel speed that shifts the requested lean angle:</p>
 <div class="eq">θ_req = −CENTER_P × ω_w − CENTER_I ∫ ω_w dt</div>
-<p>Leaning slightly toward the offset lets gravity, not the wheel, carry the load. That corrects the CG offset and
-keeps the wheel away from its limit.</p>
+<p>Leaning slightly toward the offset lets gravity carry the load. That corrects the CG offset and keeps the wheel away from its limit.</p>
 
 <h2>Simulation</h2>
-<p>The Simulink model covers the full chain: plant, sensors and controller. It includes gyro and accelerometer noise
-from the datasheet densities, gyro LSB and 12-bit encoder quantization, and the three sample rates. It also stops the
-run if tilt passes 8°, as the firmware does. A disturbance tap and miscalibrated bias or zero can be switched on to
-test the controller. The plots below come from a Python re-run of the same block structure and gains.</p>
-<figure><a href="../assets/img/cube-tap.png"><img src="../assets/img/cube-tap.png" alt="Disturbance tap" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>Disturbance tap.</b> 0.04 N-m for 30 ms at t = 2 s. Tilt peaks at about 2°, with the motor well inside its 3 V limit. The tilt then settles in a slow, lightly damped swing while the centering loop pulls the wheel speed back toward zero.</figcaption></figure>
-<figure><a href="../assets/img/cube-offset.png"><img src="../assets/img/cube-offset.png" alt="Why the moving set point matters" loading="lazy"></a><figcaption><span class="fno">Fig. 3</span> <b>Why the moving set point matters.</b> With the IMU zero 1° away from the true balance point, the balance loop alone runs the wheel into its 45 rad/s limit, and the cube falls after 1.0 s. With the centering loop, the requested lean walks toward the 1° offset and the wheel speed decays instead of growing.</figcaption></figure>
+<p>The Simulink model includes the plant, sensors and controller. It also accounts for gyro and accelerometer noise, gyro LSB and 12-bit encoder quantization, and the three sample rates. A disturbance tap and miscalibrated bias or zero can be switched on to test the controller. The plots below come from a Python re-run of the same block structure and gains.</p>
+<figure><a href="../assets/img/balance_cube_sim.png"><img src="../assets/img/balance_cube_sim.png" alt="Disturbance tap" loading="lazy"></a><figcaption><span class="fno">Fig. 2</span> <b>Disturbance tap.</b> 0.04 N-m for 30 ms at t = 2 s.</figcaption></figure>
+<figure><a href="../assets/img/final_simulink_screenshot.png"><img src="../assets/img/final_simulink_screenshot.png" alt="Simulink screenshot" loading="lazy"></a><figcaption><span class="fno">Fig. 3</span> <b>Screenshot of Simulink model.</b></figcaption></figure>
 
 <h2>Tuning workflow</h2>
-<p>One MATLAB script holds every parameter. It computes K<sub>θ</sub>, K<sub>rate</sub>, the designed poles and the
-tilt the motor can hold, then runs the model and plots tilt, wheel speed and voltage. At the end it prints a single
-<code>GAINS …</code> line. Sending that line over serial (or from a phone) after a stop loads the same gains onto the
-cube, so simulation and hardware never drift apart.</p>
+<p>A MATLAB script has every parameter and computes K<sub>θ</sub>, K<sub>rate</sub>, the designed poles and the tilt the motor can hold, then runs the model. At the end it prints a single
+<code>GAINS</code> line, which can then be used to update the Arduino.</p>
 
 <nav class="pn">
   <a href="flight-test.html"><span>Previous</span>Cessna 182T flight test</a>
